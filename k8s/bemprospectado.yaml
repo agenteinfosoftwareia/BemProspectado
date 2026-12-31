@@ -1,0 +1,38 @@
+# Publicado pelo Jenkins, que troca __VERSAO__ pelo número da build.
+apiVersion: v1
+kind: Namespace
+metadata: {name: projetos}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: bemprospectado, namespace: projetos, labels: {app: bemprospectado}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: bemprospectado}}
+  strategy: {rollingUpdate: {maxUnavailable: 0, maxSurge: 1}}
+  template:
+    metadata: {labels: {app: bemprospectado}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: nginx
+        image: docker.io/library/bemprospectado:__VERSAO__
+        imagePullPolicy: Never
+        ports: [{containerPort: 8080, name: http}]
+        readinessProbe: {httpGet: {path: /, port: http}, periodSeconds: 5, timeoutSeconds: 5}
+        livenessProbe: {httpGet: {path: /, port: http}, periodSeconds: 20, timeoutSeconds: 5, failureThreshold: 6}
+        resources:
+          requests: {cpu: 10m, memory: 16Mi}
+          limits: {memory: 64Mi}
+        volumeMounts: [{name: portao, mountPath: /etc/nginx/portao, readOnly: true}]
+      # Usuário e resumo da senha ficam só no cluster, fora do Git (veja o DEPLOY.md).
+      volumes: [{name: portao, secret: {secretName: bemprospectado-portao}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: bemprospectado, namespace: projetos}
+spec:
+  # Sem domínio por enquanto: http://IP-DA-VPS:30091
+  type: NodePort
+  selector: {app: bemprospectado}
+  ports: [{name: http, port: 80, targetPort: http, nodePort: 30091}]

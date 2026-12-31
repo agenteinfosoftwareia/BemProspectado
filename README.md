@@ -16,7 +16,7 @@ O Angular 22 pede um Node mais novo que o instalado no Windows. Por isso há um 
 
 ## Tela "Em construção"
 
-Sem entrar, todo endereço mostra `public/em-construcao.html`. O login é conferido em `proxy.conf.mjs`, que só funciona com `ng serve`. Uma publicação futura precisa da mesma proteção no servidor web.
+Sem entrar, todo endereço mostra `public/em-construcao.html`. O login é conferido em `proxy.conf.mjs`, que vale para o `ng serve`. No site publicado, quem confere é o `k8s/nginx.conf`. Veja o `DEPLOY.md`.
 
 O usuário e o resumo da senha (scrypt) ficam em `portao.local.json`, fora do Git. A senha em texto nunca é gravada. O formato é `{ "usuario": "", "sal": "", "resumo": "" }`.
 
