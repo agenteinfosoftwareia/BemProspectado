@@ -1,0 +1,229 @@
+<div class="fb">
+  <button class="b m" type="button" (click)="menuContato($event)">
+    <app-icone nome="send" />Contatar<app-icone nome="chevron-down" />
+  </button>
+  <button class="b m" type="button" (click)="exportar()">
+    <app-icone nome="download" />Exportar
+  </button>
+  <button class="b m" type="button" (click)="menuFiltro($event)">
+    <app-icone nome="filter" />{{ nomeFiltro() }}
+  </button>
+  <button class="b m" type="button" (click)="menuOrdem($event)">
+    <app-icone nome="list" />{{ ordem() ? 'Ordenado' : 'Ordenar' }}
+  </button>
+  <button class="b m" type="button" (click)="menuGrupo($event)">
+    <app-icone nome="layers" />Agrupar
+  </button>
+  <button class="b m" type="button" (click)="versoes()"><app-icone nome="history" />Versões</button>
+  <span class="sp"></span><span class="s">{{ leads().length }} leads</span>
+  <span class="so-d">
+    <button
+      class="ib m"
+      type="button"
+      title="Ver como lista"
+      aria-label="Ver como lista"
+      (click)="verComo('lista')"
+    >
+      <app-icone nome="rows-3" />
+    </button>
+    <button
+      class="ib m"
+      type="button"
+      title="Ver como tabela"
+      aria-label="Ver como tabela"
+      (click)="verComo('tabela')"
+    >
+      <app-icone nome="table" />
+    </button>
+  </span>
+</div>
+@if (!leads().length) {
+  @if (carregando()) {
+    <div>
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9]; track i) {
+        <div class="esq"></div>
+      }
+    </div>
+  } @else {
+    <div class="vz">
+      <h2>{{ conversa().fase === 4 ? 'Nenhum resultado' : 'Os resultados aparecem aqui' }}</h2>
+      <p class="s">
+        {{
+          conversa().fase === 4
+            ? 'Mude os critérios e tente de novo.'
+            : 'Confirme os critérios na conversa para começar.'
+        }}
+      </p>
+    </div>
+  }
+} @else if (!filtrados().length) {
+  <div class="vz">
+    <h2>Nenhum lead neste filtro</h2>
+    <p></p>
+    <button class="b" type="button" (click)="limparFiltro()">Limpar filtro</button>
+  </div>
+} @else if (lista()) {
+  <div class="rol" style="padding: 0">
+    @for (g of grupos(); track g.nome) {
+      <div class="li" style="background: var(--sup2)">
+        <b>{{ g.nome }} ({{ g.leads.length }})</b>
+      </div>
+      @for (l of g.leads; track l.id) {
+        <div class="li">
+          <input
+            #m
+            type="checkbox"
+            class="caixa"
+            [attr.aria-label]="'Selecionar ' + l.nome"
+            [checked]="loja.selecao().has(l.id)"
+            (change)="loja.selecionar([l.id], m.checked)"
+          />
+          <span class="ava" aria-hidden="true">{{ l.ini }}</span>
+          <div class="sp">
+            <button class="lk" type="button" (click)="acoes.ficha(l.id)">{{ l.nome }}</button>
+            <div class="s">{{ l.emp }} · {{ l.cid }}</div>
+            <div class="s">{{ confirmados(l) }} de {{ l.crit.length }} critérios</div>
+          </div>
+          <button
+            class="ib m"
+            type="button"
+            title="Ações"
+            [attr.aria-label]="'Ações para ' + l.nome"
+            (click)="acoes.menuLead($event, l.id)"
+          >
+            <app-icone nome="ellipsis" />
+          </button>
+        </div>
+      }
+    }
+  </div>
+} @else {
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              #t
+              type="checkbox"
+              class="caixa"
+              aria-label="Selecionar todos"
+              [checked]="todosMarcados()"
+              (change)="marcarTodos(t.checked)"
+            />
+          </th>
+          <th>Nome</th>
+          <th>Empresa</th>
+          @for (c of busca().criterios; track c) {
+            <th>{{ c }}</th>
+          }
+          <th>E-mail</th>
+          @for (c of busca().extras; track c) {
+            <th>{{ c }}</th>
+          }
+          <th>Cidade</th>
+          @if (coluna()) {
+            <th>{{ coluna() }}</th>
+          }
+          <th>
+            <button
+              class="ib m"
+              type="button"
+              title="Adicionar coluna"
+              aria-label="Adicionar coluna"
+              (click)="novaColuna()"
+            >
+              <app-icone nome="plus" />
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (g of grupos(); track g.nome) {
+          <tr class="gp">
+            <td [attr.colspan]="colunas()">
+              <button
+                type="button"
+                style="font-weight: 600"
+                [attr.aria-expanded]="!fechados().has(g.nome)"
+                (click)="alternarGrupo(g.nome)"
+              >
+                <app-icone [nome]="fechados().has(g.nome) ? 'chevron-right' : 'chevron-down'" />
+                {{ g.nome }} ({{ g.leads.length }})
+              </button>
+            </td>
+          </tr>
+          @if (!fechados().has(g.nome)) {
+            @for (l of g.leads; track l.id) {
+              <tr [class.sel]="loja.selecao().has(l.id)">
+                <td>
+                  <input
+                    #m
+                    type="checkbox"
+                    class="caixa"
+                    [attr.aria-label]="'Selecionar ' + l.nome"
+                    [checked]="loja.selecao().has(l.id)"
+                    (change)="loja.selecionar([l.id], m.checked)"
+                  />
+                </td>
+                <td>
+                  <div class="row semquebra">
+                    <span class="ava" aria-hidden="true">{{ l.ini }}</span>
+                    <div>
+                      <button class="lk" type="button" (click)="acoes.ficha(l.id)">
+                        {{ l.nome }}
+                      </button>
+                      <div class="s">{{ l.cargo }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ l.emp }}</td>
+                @for (c of l.crit; track $index) {
+                  <td><app-prova [lead]="l" [indice]="$index" /></td>
+                }
+                <td><app-email-lead [lead]="l" /></td>
+                @for (e of l.ext; track $index) {
+                  <td>{{ e }}</td>
+                }
+                <td>{{ l.cid }}, {{ l.uf }}</td>
+                @if (coluna()) {
+                  <td>{{ l.id % 4 ? 'Encontrado' : 'Não encontrado' }}</td>
+                }
+                <td>
+                  <button
+                    class="ib m"
+                    type="button"
+                    title="Ações"
+                    [attr.aria-label]="'Ações para ' + l.nome"
+                    (click)="acoes.menuLead($event, l.id)"
+                  >
+                    <app-icone nome="ellipsis" />
+                  </button>
+                </td>
+              </tr>
+            }
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+}
+@if (loja.selecao().size; as n) {
+  <div class="acoes">
+    <b>{{ n }} {{ n > 1 ? 'selecionados' : 'selecionado' }}</b>
+    <button class="b m p" type="button" (click)="acoes.liberar(idsSelecionados())">
+      Liberar e-mails: até {{ custoLiberar() }} créditos
+    </button>
+    <button class="b m" type="button" (click)="acoes.salvar(idsSelecionados())">
+      Salvar em lista
+    </button>
+    <button class="b m" type="button" (click)="acoes.redigir(idsSelecionados())">
+      Redigir mensagem
+    </button>
+    <button class="b m" type="button" (click)="acoes.porNoFunil(idsSelecionados())">
+      Pôr no funil
+    </button>
+    <button class="b m x" type="button" (click)="descartar()">Descartar</button>
+    <button class="b m d" type="button" (click)="loja.limparSelecao()">Limpar</button>
+  </div>
+}

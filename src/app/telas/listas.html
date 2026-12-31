@@ -1,0 +1,184 @@
+<div
+  class="pg cfg"
+  [style.grid-template-columns]="tela.celular() ? 'minmax(0, 1fr)' : '240px minmax(0, 1fr)'"
+>
+  <nav class="so-d" aria-label="Listas">
+    @for (o of opcoes(); track o.id) {
+      <button class="nv" type="button" [class.on]="aberta() === o.id" (click)="abrir(o.id)">
+        <app-icone nome="list" /><span>{{ o.nome }}</span
+        ><span class="s fim">{{ o.ids.length }}</span>
+      </button>
+    }
+    <button
+      class="nv"
+      type="button"
+      [class.on]="aberta() === 'bloqueio'"
+      (click)="abrir('bloqueio')"
+    >
+      <app-icone nome="ban" /><span>Lista de bloqueio</span
+      ><span class="s fim">{{ loja.bloqueio().length }}</span>
+    </button>
+    <div style="margin-top: 10px">
+      <button class="b" type="button" (click)="nova()"><app-icone nome="plus" />Nova lista</button>
+    </div>
+  </nav>
+  <select #s class="in so-m" aria-label="Lista" (change)="abrir(s.value)">
+    @for (o of opcoes(); track o.id) {
+      <option [value]="o.id" [selected]="aberta() === o.id">
+        {{ o.nome }} ({{ o.ids.length }})
+      </option>
+    }
+    <option value="bloqueio" [selected]="aberta() === 'bloqueio'">
+      Lista de bloqueio ({{ loja.bloqueio().length }})
+    </option>
+  </select>
+  <div>
+    @if (atual(); as lista) {
+      <div class="row" style="margin-bottom: 14px">
+        <h2 class="sp">{{ lista.nome }}</h2>
+        @if (propria()) {
+          <button class="b m" type="button" (click)="acoes.exportar(lista.ids)">
+            <app-icone nome="download" />Exportar
+          </button>
+          <button class="b m" type="button" (click)="acoes.simular('Importação de lista')">
+            <app-icone nome="upload" />Importar
+          </button>
+          <button
+            class="ib m"
+            type="button"
+            title="Mais ações"
+            aria-label="Mais ações"
+            (click)="menu($event)"
+          >
+            <app-icone nome="ellipsis" />
+          </button>
+        }
+      </div>
+      <div class="tw">
+        @if (leads().length) {
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 44px">
+                  <input
+                    #t
+                    type="checkbox"
+                    class="caixa"
+                    aria-label="Selecionar todos"
+                    [checked]="todosMarcados()"
+                    (change)="marcarTodos(t.checked)"
+                  />
+                </th>
+                <th>Nome</th>
+                <th class="so-d">Empresa</th>
+                <th class="so-d">E-mail</th>
+                <th class="so-d">Cidade</th>
+                <th>Funil</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of leads(); track l.id) {
+                <tr [class.sel]="loja.selecao().has(l.id)">
+                  <td>
+                    <input
+                      #m
+                      type="checkbox"
+                      class="caixa"
+                      [attr.aria-label]="'Selecionar ' + l.nome"
+                      [checked]="loja.selecao().has(l.id)"
+                      (change)="loja.selecionar([l.id], m.checked)"
+                    />
+                  </td>
+                  <td>
+                    <button class="lk" type="button" (click)="acoes.ficha(l.id)">
+                      {{ l.nome }}
+                    </button>
+                  </td>
+                  <td class="so-d">{{ l.emp }}</td>
+                  <td class="so-d"><app-email-lead [lead]="l" /></td>
+                  <td class="so-d">{{ l.cid }}, {{ l.uf }}</td>
+                  <td>
+                    @if (l.etapa) {
+                      {{ l.etapa }}
+                    } @else {
+                      <span class="s">Fora do funil</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <div class="vz">
+            <h3>Lista vazia</h3>
+            <p>Selecione leads em uma busca e salve aqui.</p>
+            <a class="b p" routerLink="/buscar">Novo chat</a>
+          </div>
+        }
+      </div>
+      @if (loja.selecao().size; as n) {
+        <div
+          class="acoes"
+          style="
+            position: sticky;
+            bottom: 0;
+            border: 1px solid var(--linha);
+            border-radius: 8px;
+            margin-top: 12px;
+          "
+        >
+          <b>{{ n }} {{ n > 1 ? 'selecionados' : 'selecionado' }}</b>
+          <button class="b m p" type="button" (click)="acoes.liberar(selecionados())">
+            Liberar e-mails
+          </button>
+          <button class="b m" type="button" (click)="acoes.redigir(selecionados())">
+            Redigir mensagem
+          </button>
+          <button class="b m" type="button" (click)="acoes.salvar(selecionados())">
+            Salvar em outra lista
+          </button>
+          @if (propria()) {
+            <button class="b m x" type="button" (click)="tirar()">Tirar da lista</button>
+          }
+          <button class="b m d" type="button" (click)="loja.limparSelecao()">Limpar</button>
+        </div>
+      }
+    } @else {
+      <h2>Lista de bloqueio</h2>
+      <p style="margin-top: 8px">Estes contatos nunca recebem mensagens pelo Bem Prospectado.</p>
+      <form
+        class="row"
+        style="margin-bottom: 14px"
+        (submit)="$event.preventDefault(); bloquear(c.value); c.value = ''"
+      >
+        <input
+          #c
+          class="in"
+          style="max-width: 360px"
+          aria-label="Contato para bloquear"
+          placeholder="E-mail, domínio, telefone ou CNPJ"
+        />
+        <button class="b">Bloquear</button>
+      </form>
+      <div class="tw">
+        @for (b of loja.bloqueio(); track $index) {
+          <div class="li">
+            <div class="sp">
+              <span class="mono">{{ b.contato }}</span>
+              <div class="s">{{ b.motivo }}, {{ b.data }}</div>
+            </div>
+            <button
+              class="ib m"
+              type="button"
+              title="Remover do bloqueio"
+              aria-label="Remover do bloqueio"
+              (click)="desbloquear($index)"
+            >
+              <app-icone nome="trash-2" />
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,149 @@
+<div class="demo">
+  <span>Demonstração com dados fictícios</span>
+  <button type="button" (click)="loja.reiniciar()">Reiniciar</button>
+  <a routerLink="/cadastro">Criar minha conta</a>
+</div>
+<div id="app" [class.fino]="recolhido()">
+  <nav id="lado" aria-label="Principal">
+    <div class="row semquebra">
+      <span class="marca">Bem Prospectado</span><span class="sp"></span>
+      <button
+        class="ib"
+        type="button"
+        title="Recolher menu"
+        aria-label="Recolher menu"
+        (click)="recolhido.set(!recolhido())"
+      >
+        <app-icone nome="panel-left" />
+      </button>
+    </div>
+    <div class="ln">
+      <button class="nv novo" type="button" title="Novo chat" (click)="acoes.novoChat()">
+        <app-icone nome="message-square-plus" /><span>Novo chat</span><kbd>Ctrl K</kbd>
+      </button>
+      @for (n of navegacao; track n.rota) {
+        <a
+          class="nv"
+          [routerLink]="n.rota"
+          routerLinkActive="on"
+          ariaCurrentWhenActive="page"
+          [title]="n.nome"
+        >
+          <app-icone [nome]="n.icone" /><span>{{ n.nome }}</span>
+        </a>
+      }
+      <button
+        class="gr"
+        type="button"
+        [attr.aria-expanded]="verTarefas()"
+        (click)="verTarefas.set(!verTarefas())"
+      >
+        Tarefas<app-icone [nome]="verTarefas() ? 'chevron-down' : 'chevron-right'" />
+      </button>
+      @if (verTarefas()) {
+        <div class="rec">
+          @for (t of loja.tarefas().slice(0, 2); track t.id) {
+            <a class="nv" routerLink="/tarefas" [queryParams]="{ ver: t.id }"
+              ><span>{{ t.nome }}</span></a
+            >
+          }
+        </div>
+      }
+      <button
+        class="gr"
+        type="button"
+        [attr.aria-expanded]="verConversas()"
+        (click)="verConversas.set(!verConversas())"
+      >
+        Chat<app-icone [nome]="verConversas() ? 'chevron-down' : 'chevron-right'" />
+      </button>
+      @if (verConversas()) {
+        <div class="rec">
+          @for (c of loja.conversas().slice(0, 4); track c.id) {
+            <a class="nv" [routerLink]="['/conversa', c.id]" routerLinkActive="on"
+              ><span>{{ c.nome }}</span></a
+            >
+          }
+        </div>
+      }
+    </div>
+    @if (novidade()) {
+      <div class="nov rec">
+        <div class="row semquebra">
+          <b class="sp">Novidade: funil</b>
+          <button
+            class="ib m"
+            type="button"
+            title="Dispensar"
+            aria-label="Dispensar"
+            (click)="novidade.set(false)"
+          >
+            <app-icone nome="x" />
+          </button>
+        </div>
+        <p class="s">Acompanhe cada lead até a venda.</p>
+        <button class="b m" type="button" (click)="verNovidades()">Ver novidades</button>
+      </div>
+    }
+    <div class="pe">
+      <a routerLink="/configuracoes" title="Configurações"
+        ><app-icone nome="settings" /><span>Configurações</span></a
+      >
+      <button type="button" title="Opinião" (click)="opiniao()">
+        <app-icone nome="message-square" /><span>Opinião</span>
+      </button>
+      <button type="button" title="Idioma" (click)="idioma($event)">
+        <app-icone nome="languages" /><span>Idioma</span>
+      </button>
+    </div>
+  </nav>
+  <div id="centro">
+    <header id="topo">
+      <h1>{{ conversa()?.nome ?? titulo.atual() }}</h1>
+      @if (conversa()) {
+        <button
+          class="ib so-d"
+          type="button"
+          title="Renomear"
+          aria-label="Renomear"
+          (click)="renomear()"
+        >
+          <app-icone nome="pencil" />
+        </button>
+        <button
+          class="ib"
+          type="button"
+          title="Compartilhar"
+          aria-label="Compartilhar"
+          (click)="compartilhar()"
+        >
+          <app-icone nome="share-2" />
+        </button>
+      }
+      <span class="sp"></span>
+      <button class="b so-d" type="button" (click)="acoes.oferta()">Mudar de plano</button>
+      <button
+        class="b eu2"
+        type="button"
+        aria-label="Sua conta e créditos"
+        aria-haspopup="menu"
+        (click)="conta($event)"
+      >
+        <span class="ava">AN</span><app-icone nome="coins" /><span>{{ saldo() }}</span
+        ><app-icone nome="chevron-down" />
+      </button>
+    </header>
+    <main #miolo id="tela"><router-outlet /></main>
+  </div>
+</div>
+<nav id="baixo" aria-label="Principal">
+  <button type="button" (click)="acoes.novoChat()">
+    <app-icone nome="message-square-plus" />Novo chat
+  </button>
+  <a routerLink="/listas" routerLinkActive="on"><app-icone nome="list" />Leads</a>
+  <a routerLink="/funil" routerLinkActive="on"><app-icone nome="square-kanban" />Funil</a>
+  <a routerLink="/mensagens/whatsapp" routerLinkActive="on"
+    ><app-icone nome="message-circle" />Mensagens</a
+  >
+  <button type="button" (click)="mais($event)"><app-icone nome="menu" />Mais</button>
+</nav>

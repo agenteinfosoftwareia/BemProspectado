@@ -1,0 +1,77 @@
+{
+  "planos": [
+    {
+      "nome": "Básico",
+      "preco": 89,
+      "creditos": 500,
+      "emails": 50,
+      "tarefas": 1
+    },
+    {
+      "nome": "Pro",
+      "preco": 399,
+      "creditos": 2000,
+      "emails": 100,
+      "tarefas": 3
+    },
+    {
+      "nome": "Max",
+      "preco": 899,
+      "creditos": 5000,
+      "emails": 200,
+      "tarefas": 5
+    }
+  ],
+  "custos": [
+    {
+      "acao": "Pessoa com correspondência total",
+      "creditos": "2 a 4"
+    },
+    {
+      "acao": "E-mail verificado",
+      "creditos": "3"
+    },
+    {
+      "acao": "Telefone encontrado",
+      "creditos": "8"
+    },
+    {
+      "acao": "Enviar e-mail",
+      "creditos": "0"
+    },
+    {
+      "acao": "Enriquecer ou avaliar uma pessoa",
+      "creditos": "1"
+    },
+    {
+      "acao": "Consultar empresa, vagas ou notícias",
+      "creditos": "1"
+    },
+    {
+      "acao": "Pesquisas na web",
+      "creditos": "1 a cada 4"
+    },
+    {
+      "acao": "Leituras de página",
+      "creditos": "1 a cada 20"
+    },
+    {
+      "acao": "Correspondência parcial, contato não encontrado, erro ou conversa",
+      "creditos": "0"
+    }
+  ],
+  "perguntas": [
+    {
+      "p": "O crédito que sobra se perde?",
+      "r": "Não. Ele vale por mais um ciclo."
+    },
+    {
+      "p": "Posso pagar com Pix?",
+      "r": "Sim, Pix ou cartão."
+    },
+    {
+      "p": "E se eu cancelar?",
+      "r": "O plano continua até o fim do período pago."
+    }
+  ]
+}

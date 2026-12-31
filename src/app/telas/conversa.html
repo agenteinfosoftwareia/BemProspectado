@@ -1,0 +1,204 @@
+@if (conversa(); as c) {
+  <div class="tabs so-m">
+    @for (t of ['Conversa', 'Resultados']; track t) {
+      <button type="button" [class.on]="aba() === $index" (click)="aba.set($index)">{{ t }}</button>
+    }
+  </div>
+  <div class="conv v{{ aba() }}" [style.--cw.px]="largura()">
+    <section class="pane" aria-label="Conversa">
+      <div class="rol" #rolagem>
+        <div class="eu">{{ c.pedido ?? busca().pedido }}</div>
+        @if (c.outro) {
+          <div class="ia s">
+            Nesta demonstração, seu pedido usa o exemplo mais parecido:
+            {{ busca().nome.toLowerCase() }}.
+          </div>
+        }
+        @if (c.pronta) {
+          <div class="ia">Antes de pesquisar, confirme alguns pontos.</div>
+          <div class="eu">{{ busca().resp }}</div>
+        }
+        <div class="crits">
+          <h3>Critérios da busca</h3>
+          @if (c.fase === 0) {
+            @for (x of c.crit; track $index) {
+              <div class="cl">
+                <input
+                  #t
+                  [value]="x.t"
+                  [attr.aria-label]="'Critério ' + ($index + 1)"
+                  (input)="mudarCriterio($index, { t: t.value })"
+                />
+                <button class="b m d" type="button" (click)="mudarCriterio($index, { o: !x.o })">
+                  {{ x.o ? 'Obrigatório' : 'Desejável' }}
+                </button>
+                <button
+                  class="ib m"
+                  type="button"
+                  title="Excluir critério"
+                  aria-label="Excluir critério"
+                  (click)="excluirCriterio($index)"
+                >
+                  <app-icone nome="trash-2" />
+                </button>
+              </div>
+            }
+            <button class="b m d" type="button" (click)="adicionarCriterio()">
+              <app-icone nome="plus" />Adicionar critério
+            </button>
+            <label class="f" style="margin: 10px 0">
+              Quantidade
+              <input
+                #m
+                class="in"
+                type="number"
+                min="1"
+                max="100"
+                [value]="c.meta"
+                (change)="mudarMeta(m.value); m.value = '' + conversa()!.meta"
+              />
+            </label>
+            <p class="s">Até {{ c.meta * 2 }} créditos. Saldo: {{ saldo() }}.</p>
+            <button class="b p" type="button" (click)="iniciar()">
+              <app-icone nome="search" />Confirmar e buscar
+            </button>
+          } @else {
+            @for (x of c.crit; track $index) {
+              <div class="cl">
+                <span>{{ x.t }}</span><span class="s">{{ x.o ? 'Obrigatório' : 'Desejável' }}</span>
+              </div>
+            }
+            @if (c.fase === 4) {
+              <div style="margin-top: 8px">
+                <button class="b m d" type="button" (click)="refazer()">
+                  <app-icone nome="pencil" />Editar e buscar de novo
+                </button>
+              </div>
+            }
+          }
+        </div>
+        @if (c.fase > 0) {
+          <div class="ia">
+            @for (e of etapas(); track e.nome) {
+              <div class="et">
+                <app-icone [nome]="e.icone" [classe]="e.icone === 'loader' ? 'gira' : ''" />
+                <div>
+                  <b>{{ e.nome }}</b>
+                  <div class="s">{{ e.texto }}</div>
+                </div>
+              </div>
+            }
+            @if (c.fase < 4) {
+              <button class="b m" type="button" (click)="loja.concluirBusca(c.id, true)">
+                <app-icone nome="square" />Parar
+              </button>
+            }
+          </div>
+        }
+        @if (c.fase === 4) {
+          @let r = resumo();
+          <div class="ia">
+            <p>
+              @if (c.parada) {
+                A busca foi interrompida.
+              }
+              Encontrei <b>{{ r.totais }}</b> com todos os critérios e
+              <b>{{ r.parciais }}</b> parciais.
+              @if (r.cidades) {
+                A maior parte está em {{ r.cidades }}.
+              }
+            </p>
+            @if (r.faltam) {
+              <p>
+                <app-selo tom="av" icone="circle-alert"
+                  >Faltaram {{ r.faltam }} para a meta de {{ r.meta }}</app-selo
+                >
+              </p>
+              <p>Você pode ampliar a região ou tornar um critério desejável.</p>
+            }
+            <div class="prox">
+              @for (p of proximos; track p.texto) {
+                <button type="button" (click)="p.acao()">
+                  <b>{{ $index + 1 }}</b>{{ p.texto }}
+                </button>
+              }
+            </div>
+            <div class="row" style="margin-top: 6px">
+              <button
+                class="ib m"
+                type="button"
+                title="Gostei"
+                aria-label="Gostei"
+                (click)="camadas.avisar('Obrigado pelo retorno.')"
+              >
+                <app-icone nome="thumbs-up" />
+              </button>
+              <button
+                class="ib m"
+                type="button"
+                title="Não gostei"
+                aria-label="Não gostei"
+                (click)="naoGostei()"
+              >
+                <app-icone nome="thumbs-down" />
+              </button>
+            </div>
+          </div>
+          @for (m of c.msgs; track $index) {
+            <div [class]="m.minha ? 'eu' : 'ia'">{{ m.texto }}</div>
+          }
+        }
+      </div>
+      @if (loja.saldo() < 100) {
+        <div class="row" style="background: var(--avf); color: var(--av); padding: 8px 14px">
+          <span class="sp">{{
+            loja.saldo()
+              ? loja.saldo() === 1
+                ? 'Resta 1 crédito.'
+                : 'Restam ' + loja.saldo() + ' créditos.'
+              : 'Seus créditos acabaram.'
+          }}</span>
+          <button class="b m" type="button" (click)="acoes.oferta()">Ver planos</button>
+        </div>
+      }
+      <form
+        class="row semquebra"
+        style="padding: 12px; border-top: 1px solid var(--linha)"
+        (submit)="$event.preventDefault(); responder(resposta)"
+      >
+        <input
+          #resposta
+          class="in"
+          aria-label="Responder ao Bem Prospectado"
+          placeholder="Responder"
+        />
+        <button class="ib" aria-label="Enviar"><app-icone nome="arrow-up" /></button>
+      </form>
+    </section>
+    <div
+      class="div"
+      role="separator"
+      tabindex="0"
+      aria-orientation="vertical"
+      aria-label="Ajustar largura"
+      (pointerdown)="arrastar($event)"
+      (pointermove)="arrastar($event)"
+      (keydown.arrowleft)="ajustar(largura() - 20)"
+      (keydown.arrowright)="ajustar(largura() + 20)"
+    ></div>
+    <app-resultados
+      class="pane res"
+      role="region"
+      aria-label="Resultados"
+      [conversa]="c"
+      [busca]="busca()"
+      [leads]="leads()"
+    />
+  </div>
+} @else {
+  <div class="vz">
+    <h2>Conversa não encontrada</h2>
+    <p>Ela pode ter sido excluída.</p>
+    <a class="b p" routerLink="/buscar">Novo chat</a>
+  </div>
+}

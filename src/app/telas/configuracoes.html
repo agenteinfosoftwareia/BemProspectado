@@ -1,0 +1,327 @@
+<div class="pg cfg">
+  <nav aria-label="Configurações">
+    @for (a of abas; track a.id) {
+      <a class="nv" [routerLink]="['/configuracoes', a.id]" routerLinkActive="on"
+        ><app-icone [nome]="a.icone" /><span>{{ a.nome }}</span></a
+      >
+    }
+  </nav>
+  <div>
+    @switch (aba()) {
+      @case ('plano') {
+        <div class="sec" style="padding-top: 0">
+          <div class="row">
+            <div class="sp">
+              <h2 style="margin: 0">Plano Pro</h2>
+              <p class="s">Renova em 1º de janeiro</p>
+            </div>
+            <a class="b" routerLink="/planos">Ver planos</a>
+          </div>
+          <div class="nums" style="margin: 16px 0 8px">
+            <div>
+              <b>{{ numero(loja.saldo()) }}</b>créditos disponíveis
+            </div>
+            <div>
+              <b>{{ numero(usados()) }}</b>usados neste ciclo
+            </div>
+            <div><b>0</b>de bônus</div>
+          </div>
+          <div class="barra"><i [style.width.%]="(loja.saldo() / loja.ciclo) * 100"></i></div>
+        </div>
+        <div class="sec">
+          <h2>Extrato</h2>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Descrição</th>
+                  <th class="n">Créditos</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of extrato(); track $index) {
+                  <tr>
+                    <td>{{ e.data }}</td>
+                    <td>{{ e.texto }}</td>
+                    <td class="n">{{ e.valor > 0 ? '+' : '' }}{{ numero(e.valor) }}</td>
+                  </tr>
+                }
+                <tr>
+                  <td></td>
+                  <td><b>Saldo</b></td>
+                  <td class="n">
+                    <b>{{ numero(loja.saldo()) }}</b>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+      @case ('geral') {
+        <div class="sec" style="padding-top: 0">
+          <h2>Aparência e idioma</h2>
+          <div class="row" style="margin-bottom: 14px">
+            @for (t of temas; track t.id) {
+              <button
+                class="chip"
+                type="button"
+                [class.on]="tela.tema() === t.id"
+                (click)="tela.mudarTema(t.id)"
+              >
+                <app-icone [nome]="t.icone" /> {{ t.nome }}
+              </button>
+            }
+          </div>
+          <label class="f">
+            Idioma
+            <select class="in">
+              <option>Português (Brasil)</option>
+              <option>English</option>
+              <option>Español</option>
+            </select>
+          </label>
+        </div>
+        <div class="sec">
+          <h2>Notificações</h2>
+          @for (n of notificacoes; track n) {
+            <label class="ck"><input type="checkbox" [checked]="$index < 3" /> {{ n }}</label>
+          }
+        </div>
+        <div class="sec">
+          <h2>Envio seguro</h2>
+          <div class="g2">
+            <label class="f"
+              >Dias<select class="in">
+                <option>Segunda a sexta</option>
+                <option>Todos os dias</option>
+              </select></label
+            >
+            <label class="f"
+              >Limite diário por canal<input class="in" type="number" value="40"
+            /></label>
+            <label class="f">Das<input class="in" type="time" value="09:00" /></label>
+            <label class="f">Até<input class="in" type="time" value="18:00" /></label>
+          </div>
+          <div style="margin-top: 14px">
+            <button class="b p" type="button" (click)="salvar()">Salvar alterações</button>
+          </div>
+        </div>
+      }
+      @case ('personalizacao') {
+        <div class="tabs" style="margin-bottom: 18px">
+          @for (t of ['Perfil', 'Memória']; track t) {
+            <button type="button" [class.on]="perfil() === t" (click)="perfil.set(t)">
+              {{ t }}
+            </button>
+          }
+        </div>
+        @if (perfil() === 'Memória') {
+          <label class="ck"><input type="checkbox" checked /> Aprender com conversas</label>
+          <p class="s">O Bem Prospectado guarda o que ajuda nas próximas buscas.</p>
+          <div class="tw">
+            @for (m of loja.memoria(); track $index) {
+              <div class="li">
+                <span class="sp">{{ m }}</span>
+                <button
+                  class="ib m"
+                  type="button"
+                  title="Apagar"
+                  aria-label="Apagar"
+                  (click)="apagar('memoria', $index)"
+                >
+                  <app-icone nome="trash-2" />
+                </button>
+              </div>
+            } @empty {
+              <div class="vz">Nada guardado.</div>
+            }
+          </div>
+        } @else {
+          <div class="col">
+            <div class="g2">
+              <label class="f">Como quer ser chamada<input class="in" value="Ana" /></label>
+              <label class="f">Profissão<input class="in" value="Desenvolvedora" /></label>
+            </div>
+            <label class="f"
+              >O que você vende<input
+                class="in"
+                value="Sites, sistemas e computadores para empresas"
+            /></label>
+            <label class="f"
+              >Cliente ideal<input class="in" value="Clínicas e comércios locais"
+            /></label>
+            <div class="g2">
+              <label class="f">Empresa<input class="in" value="Estúdio Horizonte (demo)" /></label>
+              <label class="f"
+                >Site da empresa<input class="in" value="estudio-horizonte.example"
+              /></label>
+            </div>
+            <label class="f"
+              >Tom das mensagens<select class="in">
+                <option>Direto</option>
+                <option>Próximo</option>
+                <option>Formal</option>
+              </select></label
+            >
+            <div>
+              <button class="b p" type="button" (click)="salvar()">Salvar alterações</button>
+            </div>
+          </div>
+          <div class="sec">
+            <h2>
+              Preferências <span class="s">{{ loja.preferencias().length }} de 20</span>
+            </h2>
+            <div class="tw" style="margin-bottom: 12px">
+              @for (m of loja.preferencias(); track $index) {
+                <div class="li">
+                  <span class="sp">{{ m }}</span>
+                  <button
+                    class="ib m"
+                    type="button"
+                    title="Apagar"
+                    aria-label="Apagar"
+                    (click)="apagar('preferencias', $index)"
+                  >
+                    <app-icone nome="trash-2" />
+                  </button>
+                </div>
+              }
+            </div>
+            <form class="row" (submit)="$event.preventDefault(); adicionarPreferencia(p)">
+              <input
+                #p
+                class="in"
+                style="flex: 1"
+                aria-label="Nova preferência"
+                placeholder="Não mostrar empresas com menos de 1 ano"
+              />
+              <button class="b">Adicionar</button>
+            </form>
+          </div>
+        }
+      }
+      @case ('contas') {
+        @for (c of contas; track c.nome) {
+          <div class="sec row">
+            <app-icone [nome]="c.icone" />
+            <div class="sp">
+              <h3>{{ c.nome }}</h3>
+              <span class="s">{{ c.texto }}</span>
+            </div>
+            <span class="s">1 de 1</span>
+            @if (c.conectada) {
+              <app-selo tom="ok" icone="check">Conectada (demo)</app-selo>
+              <button class="b m" type="button" (click)="acoes.simular('Desconexão')">
+                Desconectar
+              </button>
+            } @else {
+              <app-selo icone="user">Assistido</app-selo>
+            }
+          </div>
+        }
+        <div class="row" style="padding-top: 18px">
+          @for (n of canais; track n) {
+            <button class="b" type="button" (click)="conectarCanal(n)">
+              <app-icone [nome]="'c-' + n.toLowerCase()" />Adicionar {{ n }}
+            </button>
+          }
+          <button class="b" type="button" (click)="conectarEmail()">
+            <app-icone nome="mail" />Adicionar e-mail
+          </button>
+        </div>
+      }
+      @case ('equipe') {
+        <div class="row" style="margin-bottom: 14px">
+          <h2 class="sp">Equipe</h2>
+          <button class="b p" type="button" (click)="convidar()">
+            <app-icone nome="plus" />Convidar
+          </button>
+        </div>
+        <div class="tw">
+          @for (e of loja.equipe(); track $index) {
+            <div class="li">
+              <span class="ava" aria-hidden="true">{{ e.nome.slice(0, 2).toUpperCase() }}</span>
+              <div class="sp">
+                <b>{{ e.nome }}</b>
+                <div class="s">Créditos: {{ e.creditos }}</div>
+              </div>
+              <span>{{ e.papel }}</span>
+            </div>
+          }
+        </div>
+      }
+      @case ('api') {
+        <div class="row" style="margin-bottom: 14px">
+          <h2 class="sp">Chaves</h2>
+          <button class="b p" type="button" (click)="criarChave()">
+            <app-icone nome="plus" />Criar chave
+          </button>
+        </div>
+        <div class="tw">
+          @for (c of loja.chaves(); track $index) {
+            <div class="li">
+              <div class="sp">
+                <b>{{ c.nome }}</b>
+                <div class="mono">{{ c.chave }}</div>
+              </div>
+              <span class="s">{{ c.data }}</span>
+              <button class="b m x" type="button" (click)="revogar($index)">Revogar</button>
+            </div>
+          } @empty {
+            <div class="vz">Nenhuma chave.</div>
+          }
+        </div>
+        <div class="sec">
+          <h2>Webhooks</h2>
+          <label class="f"
+            >Endereço que recebe os avisos<input
+              class="in"
+              placeholder="https://seusistema.example/avisos"
+          /></label>
+          @for (n of avisosApi; track n) {
+            <label class="ck"><input type="checkbox" checked /> {{ n }}</label>
+          }
+          <button class="b p" type="button" (click)="salvar()">Salvar alterações</button>
+        </div>
+      }
+      @default {
+        <div class="sec" style="padding-top: 0">
+          <h2>Seus dados</h2>
+          <div class="col">
+            <label class="f">Nome<input class="in" value="Ana" /></label>
+            <label class="f">E-mail<input class="in" value="demo@bemprospectado.example" /></label>
+            <button class="b p" type="button" (click)="salvar()">Salvar alterações</button>
+          </div>
+        </div>
+        <div class="sec">
+          <h2>Segurança</h2>
+          <label class="ck"><input type="checkbox" /> Verificação em duas etapas</label>
+          <div class="row">
+            <button class="b" type="button" (click)="acoes.simular('Troca de senha')">
+              Trocar senha
+            </button>
+            <button class="b" type="button" (click)="acoes.simular('Saída dos outros aparelhos')">
+              Sair dos outros aparelhos
+            </button>
+          </div>
+        </div>
+        <div class="sec">
+          <h2>Seus dados e conta</h2>
+          <div class="row">
+            <button class="b" type="button" (click)="acoes.simular('Cópia dos dados')">
+              <app-icone nome="download" />Baixar meus dados
+            </button>
+            <button class="b" type="button" (click)="sair()">
+              <app-icone nome="log-out" />Sair
+            </button>
+            <button class="b x" type="button" (click)="excluirConta()">
+              <app-icone nome="trash-2" />Excluir conta
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

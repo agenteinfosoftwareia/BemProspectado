@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "canal": "whatsapp",
+    "lead": 59,
+    "st": 0,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 2,
+    "canal": "whatsapp",
+    "lead": 60,
+    "st": 0,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 3,
+    "canal": "whatsapp",
+    "lead": 61,
+    "st": 0,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 4,
+    "canal": "whatsapp",
+    "lead": 62,
+    "st": 1,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 5,
+    "canal": "whatsapp",
+    "lead": 63,
+    "st": 1,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 6,
+    "canal": "whatsapp",
+    "lead": 64,
+    "st": 2,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 7,
+    "canal": "whatsapp",
+    "lead": 65,
+    "st": 2,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 8,
+    "canal": "whatsapp",
+    "lead": 66,
+    "st": 3,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 9,
+    "canal": "whatsapp",
+    "lead": 67,
+    "st": 4,
+    "quando": "Amanhã, 9h",
+    "erro": "Contato na lista de bloqueio",
+    "custo": 0.32
+  },
+  {
+    "id": 10,
+    "canal": "whatsapp",
+    "lead": 68,
+    "st": 4,
+    "quando": "Hoje, 14h",
+    "erro": "Prazo de resposta livre encerrado",
+    "custo": 0.32
+  },
+  {
+    "id": 11,
+    "canal": "whatsapp",
+    "lead": 69,
+    "st": 5,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 12,
+    "canal": "whatsapp",
+    "lead": 70,
+    "st": 1,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0.32
+  },
+  {
+    "id": 13,
+    "canal": "instagram",
+    "lead": 83,
+    "st": 0,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 14,
+    "canal": "instagram",
+    "lead": 84,
+    "st": 0,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 15,
+    "canal": "instagram",
+    "lead": 85,
+    "st": 0,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 16,
+    "canal": "instagram",
+    "lead": 86,
+    "st": 1,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 17,
+    "canal": "instagram",
+    "lead": 87,
+    "st": 1,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 18,
+    "canal": "instagram",
+    "lead": 88,
+    "st": 2,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 19,
+    "canal": "instagram",
+    "lead": 89,
+    "st": 2,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 20,
+    "canal": "instagram",
+    "lead": 90,
+    "st": 3,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 21,
+    "canal": "linkedin",
+    "lead": 162,
+    "st": 0,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 22,
+    "canal": "linkedin",
+    "lead": 163,
+    "st": 0,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 23,
+    "canal": "linkedin",
+    "lead": 164,
+    "st": 0,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 24,
+    "canal": "linkedin",
+    "lead": 165,
+    "st": 0,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 25,
+    "canal": "linkedin",
+    "lead": 166,
+    "st": 0,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 26,
+    "canal": "linkedin",
+    "lead": 167,
+    "st": 0,
+    "quando": "Amanhã, 9h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 27,
+    "canal": "linkedin",
+    "lead": 168,
+    "st": 2,
+    "quando": "Hoje, 14h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 28,
+    "canal": "linkedin",
+    "lead": 169,
+    "st": 2,
+    "quando": "Hoje, 15h",
+    "erro": "",
+    "custo": 0
+  },
+  {
+    "id": 29,
+    "canal": "linkedin",
+    "lead": 170,
+    "st": 2,
+    "quando": "Amanhã, 9h",
+    "erro": "Contato na lista de bloqueio",
+    "custo": 0
+  },
+  {
+    "id": 30,
+    "canal": "linkedin",
+    "lead": 171,
+    "st": 2,
+    "quando": "Hoje, 14h",
+    "erro": "Prazo de resposta livre encerrado",
+    "custo": 0
+  }
+]

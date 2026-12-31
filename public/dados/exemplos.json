@@ -1,0 +1,122 @@
+[
+  {
+    "cat": "Sites",
+    "pedido": "Encontre pequenas empresas do Brasil que precisam criar ou refazer o site.",
+    "busca": "sites"
+  },
+  {
+    "cat": "Sites",
+    "pedido": "Encontre 30 clínicas odontológicas em Campinas e região, sem site ou com site fora do ar, que não sejam franquias.",
+    "busca": "clinicas"
+  },
+  {
+    "cat": "Computadores",
+    "pedido": "Encontre 15 escolas particulares no estado de São Paulo que abriram unidade ou estão contratando. Vendo computadores.",
+    "busca": "escolas"
+  },
+  {
+    "cat": "Computadores",
+    "pedido": "Encontre empresas em Campinas abertas há menos de 1 ano ou contratando para escritório. Vendo computadores.",
+    "busca": "computadores"
+  },
+  {
+    "cat": "Software",
+    "pedido": "Encontre diretores de empresas que falaram recentemente sobre trabalho manual. Vendo software de automação.",
+    "busca": "lideres"
+  },
+  {
+    "cat": "Seguros",
+    "pedido": "Encontre 20 restaurantes abertos nos últimos 6 meses em Curitiba. Vendo seguro empresarial.",
+    "busca": "restaurantes"
+  },
+  {
+    "cat": "Revendas",
+    "pedido": "Encontre revendas no Brasil que podem vender nosso software de RH.",
+    "busca": "revendas"
+  },
+  {
+    "cat": "Serviços",
+    "pedido": "Encontre empresas brasileiras de tecnologia com vagas abertas. Vendo serviço de suporte e infraestrutura.",
+    "busca": "startups"
+  },
+  {
+    "cat": "Sites",
+    "pedido": "Escritórios de advocacia sem página própria em Belo Horizonte.",
+    "busca": "sites"
+  },
+  {
+    "cat": "Computadores",
+    "pedido": "Autoescolas e cursos que abriram unidade este ano.",
+    "busca": "escolas"
+  },
+  {
+    "cat": "Software",
+    "pedido": "Lojas com mais de uma unidade e sem loja virtual.",
+    "busca": "lideres"
+  },
+  {
+    "cat": "Software",
+    "pedido": "Distribuidoras que contratam para digitação e faturamento.",
+    "busca": "lideres"
+  },
+  {
+    "cat": "Seguros",
+    "pedido": "Transportadoras abertas no último ano em Minas Gerais.",
+    "busca": "restaurantes"
+  },
+  {
+    "cat": "Seguros",
+    "pedido": "Clínicas que mudaram de endereço em Goiânia.",
+    "busca": "clinicas"
+  },
+  {
+    "cat": "Contabilidade",
+    "pedido": "Empresas abertas neste mês em Campinas.",
+    "busca": "computadores"
+  },
+  {
+    "cat": "Contabilidade",
+    "pedido": "Prestadores de serviço que passaram a contratar.",
+    "busca": "computadores"
+  },
+  {
+    "cat": "Contabilidade",
+    "pedido": "Lojas novas em Sorocaba.",
+    "busca": "sites"
+  },
+  {
+    "cat": "Móveis",
+    "pedido": "Empresas que abriram filial ou mudaram de escritório.",
+    "busca": "computadores"
+  },
+  {
+    "cat": "Móveis",
+    "pedido": "Escolas em reforma ou ampliação.",
+    "busca": "escolas"
+  },
+  {
+    "cat": "Móveis",
+    "pedido": "Coworkings e consultórios recém-abertos.",
+    "busca": "computadores"
+  },
+  {
+    "cat": "Serviços",
+    "pedido": "Indústrias que contratam equipe de limpeza e segurança.",
+    "busca": "startups"
+  },
+  {
+    "cat": "Serviços",
+    "pedido": "Restaurantes novos que precisam de fornecedores.",
+    "busca": "restaurantes"
+  },
+  {
+    "cat": "Revendas",
+    "pedido": "Assistências técnicas que podem revender computadores.",
+    "busca": "revendas"
+  },
+  {
+    "cat": "Revendas",
+    "pedido": "Agências que podem indicar nosso software.",
+    "busca": "revendas"
+  }
+]

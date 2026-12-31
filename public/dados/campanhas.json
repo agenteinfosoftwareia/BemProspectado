@@ -1,0 +1,22 @@
+[
+  {
+    "nome": "Clínicas sem site",
+    "st": "Em andamento",
+    "pub": 30,
+    "env": 30,
+    "ent": 29,
+    "resp": 7,
+    "ret": 1,
+    "des": 1
+  },
+  {
+    "nome": "Pequenas empresas: site antigo",
+    "st": "Aguardando aprovação",
+    "pub": 25,
+    "env": 0,
+    "ent": 0,
+    "resp": 0,
+    "ret": 0,
+    "des": 0
+  }
+]

@@ -1,0 +1,424 @@
+{
+  "whatsapp": [
+    {
+      "lead": 55,
+      "horas": 7,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho só o logotipo."
+        }
+      ]
+    },
+    {
+      "lead": 56,
+      "horas": 2,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 57,
+      "horas": 2,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    },
+    {
+      "lead": 58,
+      "horas": 2,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    },
+    {
+      "lead": 59,
+      "horas": 14,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 60,
+      "horas": 4,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    },
+    {
+      "lead": 61,
+      "horas": 8,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    },
+    {
+      "lead": 62,
+      "horas": 11,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho só o logotipo."
+        }
+      ]
+    },
+    {
+      "lead": 63,
+      "horas": 11,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 64,
+      "horas": 0,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 65,
+      "horas": 0,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Olá! Vocês fazem site com agendamento?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 66,
+      "horas": 0,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    }
+  ],
+  "instagram": [
+    {
+      "lead": 83,
+      "horas": 4,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Olá! Vocês fazem site com agendamento?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho só o logotipo."
+        }
+      ]
+    },
+    {
+      "lead": 84,
+      "horas": 17,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    },
+    {
+      "lead": 85,
+      "horas": 8,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 86,
+      "horas": 16,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 87,
+      "horas": 2,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 88,
+      "horas": 4,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Olá! Vocês fazem site com agendamento?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho só o logotipo."
+        }
+      ]
+    },
+    {
+      "lead": 89,
+      "horas": 3,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho domínio, mas o site saiu do ar."
+        }
+      ]
+    },
+    {
+      "lead": 90,
+      "horas": 23,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Olá! Vocês fazem site com agendamento?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho só o logotipo."
+        }
+      ]
+    },
+    {
+      "lead": 91,
+      "horas": 0,
+      "etiqueta": "Cliente em potencial",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Oi, vi o perfil de vocês e queria saber mais."
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Ainda não tenho nada."
+        }
+      ]
+    },
+    {
+      "lead": 92,
+      "horas": 0,
+      "etiqueta": "Prioridade",
+      "mensagens": [
+        {
+          "minha": false,
+          "texto": "Boa tarde, qual o prazo de entrega?"
+        },
+        {
+          "minha": true,
+          "texto": "Olá! Fazemos sim. Você já tem domínio e logotipo?"
+        },
+        {
+          "minha": false,
+          "texto": "Tenho só o logotipo."
+        }
+      ]
+    }
+  ]
+}

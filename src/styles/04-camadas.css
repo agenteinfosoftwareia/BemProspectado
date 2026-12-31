@@ -1,0 +1,260 @@
+/* camadas */
+dialog {
+  border: 0;
+  border-radius: 12px;
+  background: var(--sup);
+  color: var(--texto);
+  padding: 0;
+  width: min(560px, calc(100vw - 32px));
+  max-height: 86vh;
+  box-shadow: 0 8px 24px rgb(16 23 20/0.14);
+}
+dialog::backdrop {
+  background: rgb(16 23 20/0.45);
+}
+dialog.lat {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(440px, 100vw);
+  border-radius: 0;
+}
+.dh {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px 20px 10px;
+  position: sticky;
+  top: 0;
+  background: var(--sup);
+  z-index: 2;
+}
+.db {
+  padding: 4px 20px 20px;
+}
+.df {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--linha);
+  position: sticky;
+  bottom: 0;
+  background: var(--sup);
+  flex-wrap: wrap;
+}
+#menu {
+  position: fixed;
+  z-index: 50;
+  background: var(--sup);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 220px;
+  max-height: 70vh;
+  overflow: auto;
+  box-shadow: 0 8px 24px rgb(16 23 20/0.14);
+}
+#menu button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+#menu button:hover {
+  background: var(--sup2);
+}
+#avisos {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  display: grid;
+  gap: 8px;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  inset: auto 16px 16px auto;
+  overflow: visible;
+}
+.avi {
+  background: var(--texto);
+  color: var(--fundo);
+  padding: 11px 16px;
+  border-radius: 8px;
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgb(16 23 20/0.14);
+}
+@media (max-width: 1199px) {
+  .duo {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .duo > :nth-child(3) {
+    display: none;
+  }
+  .tri {
+    grid-template-columns: 150px 260px minmax(0, 1fr);
+  }
+  .fm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fm aside {
+    position: static;
+  }
+  #lado {
+    width: 210px;
+  }
+}
+@media (max-width: 767px) {
+  body {
+    font-size: 16px;
+  }
+  .b,
+  .in {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .b.m {
+    min-height: 44px;
+  }
+  .ib,
+  .ib.m {
+    width: 44px;
+    height: 44px;
+  }
+  #lado,
+  .div,
+  .so-d {
+    display: none !important;
+  }
+  #topo {
+    padding: 0 12px;
+  }
+  .pg {
+    padding: 16px 16px 32px;
+  }
+  #baixo {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--linha);
+    background: var(--sup);
+    flex: none;
+  }
+  #baixo button {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    font-size: 13px;
+    padding: 8px 0;
+    color: var(--texto2);
+  }
+  #baixo .on {
+    color: var(--dest);
+    font-weight: 600;
+  }
+  .heroi {
+    padding: 24px 16px;
+  }
+  .heroi h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .ex {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ex > div {
+    grid-column: 1/-1;
+  }
+  .conv {
+    display: block;
+  }
+  .conv > .pane {
+    display: none;
+  }
+  .conv.v0 > .pane:first-child,
+  .conv.v1 > .res {
+    display: flex;
+  }
+  .conv .pane {
+    height: calc(100% - 46px);
+  }
+  .tri,
+  .duo {
+    display: block;
+  }
+  .tri > *,
+  .duo > * {
+    height: 100%;
+    border: 0;
+  }
+  .tri > :nth-child(1) {
+    height: auto;
+    display: flex;
+    overflow-x: auto;
+  }
+  .tri > :nth-child(1) .nv {
+    width: auto;
+  }
+  .tri > :nth-child(3),
+  .duo > :nth-child(2),
+  .ab > :nth-child(1),
+  .ab.tri > :nth-child(2) {
+    display: none !important;
+  }
+  .ab > :nth-child(2) {
+    display: flex !important;
+  }
+  .ab.tri > :nth-child(3) {
+    display: block !important;
+  }
+  .cfg,
+  .g2,
+  .pl,
+  .ent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cfg {
+    gap: 12px;
+  }
+  .cfg > nav {
+    display: flex;
+    overflow-x: auto;
+  }
+  .cfg > nav .nv {
+    width: auto;
+    flex: none;
+  }
+  .pl > div {
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .ent > div:first-child {
+    padding: 28px 20px;
+  }
+  .ent > div:last-child {
+    display: none;
+  }
+  .hb {
+    grid-template-columns: 110px minmax(0, 1fr) 44px;
+  }
+  .kan {
+    padding: 12px;
+    display: block;
+  }
+  .kc {
+    width: auto;
+    height: 100%;
+  }
+  #avisos {
+    inset: auto 12px 84px 12px;
+  }
+}
+@media (min-width: 768px) {
+  .so-m {
+    display: none !important;
+  }
+}

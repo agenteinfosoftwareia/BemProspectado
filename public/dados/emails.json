@@ -1,0 +1,326 @@
+[
+  {
+    "id": 1,
+    "pasta": "entrada",
+    "lead": 41,
+    "assunto": "Re: Site da Farol Odonto",
+    "texto": "Oi! Recebi sua mensagem. Pode me mandar exemplos de trabalhos?",
+    "quando": "9h18",
+    "novo": true
+  },
+  {
+    "id": 2,
+    "pasta": "entrada",
+    "lead": 42,
+    "assunto": "Re: Site da Ponte Odonto",
+    "texto": "Bom dia. Quanto custa um site simples com agendamento?",
+    "quando": "8h41",
+    "novo": true
+  },
+  {
+    "id": 3,
+    "pasta": "entrada",
+    "lead": 43,
+    "assunto": "Re: Site da Aurora Odonto",
+    "texto": "Obrigada pelo contato. Podemos conversar na quinta à tarde?",
+    "quando": "7h44",
+    "novo": true
+  },
+  {
+    "id": 4,
+    "pasta": "entrada",
+    "lead": 44,
+    "assunto": "Re: Site da Cedro Odonto",
+    "texto": "No momento não temos interesse, mas agradeço.",
+    "quando": "Ontem",
+    "novo": true
+  },
+  {
+    "id": 5,
+    "pasta": "entrada",
+    "lead": 45,
+    "assunto": "Re: Site da Vértice Odontologia",
+    "texto": "Quem indicou nossa clínica? Gostaria de entender melhor.",
+    "quando": "Ontem"
+  },
+  {
+    "id": 6,
+    "pasta": "entrada",
+    "lead": 46,
+    "assunto": "Re: Site da Trilho Clínica Dental",
+    "texto": "Oi! Recebi sua mensagem. Pode me mandar exemplos de trabalhos?",
+    "quando": "Ontem"
+  },
+  {
+    "id": 7,
+    "pasta": "entrada",
+    "lead": 47,
+    "assunto": "Re: Site da Maré Odonto",
+    "texto": "Bom dia. Quanto custa um site simples com agendamento?",
+    "quando": "Ontem"
+  },
+  {
+    "id": 8,
+    "pasta": "entrada",
+    "lead": 48,
+    "assunto": "Re: Site da Trilho Odonto",
+    "texto": "Obrigada pelo contato. Podemos conversar na quinta à tarde?",
+    "quando": "21 dez"
+  },
+  {
+    "id": 9,
+    "pasta": "entrada",
+    "lead": 49,
+    "assunto": "Re: Site da Safra Clínica Dental",
+    "texto": "No momento não temos interesse, mas agradeço.",
+    "quando": "20 dez"
+  },
+  {
+    "id": 10,
+    "pasta": "entrada",
+    "lead": 50,
+    "assunto": "Re: Site da Brisa Odonto",
+    "texto": "Quem indicou nossa clínica? Gostaria de entender melhor.",
+    "quando": "19 dez"
+  },
+  {
+    "id": 11,
+    "pasta": "entrada",
+    "lead": 51,
+    "assunto": "Re: Site da Lume Clínica Dental",
+    "texto": "Oi! Recebi sua mensagem. Pode me mandar exemplos de trabalhos?",
+    "quando": "18 dez"
+  },
+  {
+    "id": 12,
+    "pasta": "entrada",
+    "lead": 52,
+    "assunto": "Re: Site da Prisma Clínica Dental",
+    "texto": "Bom dia. Quanto custa um site simples com agendamento?",
+    "quando": "17 dez"
+  },
+  {
+    "id": 13,
+    "pasta": "entrada",
+    "lead": 53,
+    "assunto": "Re: Site da Maré Odontologia",
+    "texto": "Obrigada pelo contato. Podemos conversar na quinta à tarde?",
+    "quando": "16 dez"
+  },
+  {
+    "id": 14,
+    "pasta": "entrada",
+    "lead": 54,
+    "assunto": "Re: Site da Aurora Sorriso",
+    "texto": "No momento não temos interesse, mas agradeço.",
+    "quando": "15 dez"
+  },
+  {
+    "id": 100,
+    "pasta": "enviados",
+    "lead": 1,
+    "assunto": "Uma ideia para o site da Cedro Confecções",
+    "texto": "Olá, Raul. Procurei a Cedro Confecções e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "27 dez"
+  },
+  {
+    "id": 101,
+    "pasta": "enviados",
+    "lead": 2,
+    "assunto": "Uma ideia para o site da Prisma Turismo",
+    "texto": "Olá, Karina. Procurei a Prisma Turismo e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "27 dez"
+  },
+  {
+    "id": 102,
+    "pasta": "enviados",
+    "lead": 3,
+    "assunto": "Uma ideia para o site da Farol Pet",
+    "texto": "Olá, Gláucia. Procurei a Farol Pet e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "26 dez"
+  },
+  {
+    "id": 103,
+    "pasta": "enviados",
+    "lead": 4,
+    "assunto": "Uma ideia para o site da Maré Pet",
+    "texto": "Olá, Cíntia. Procurei a Maré Pet e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "26 dez"
+  },
+  {
+    "id": 104,
+    "pasta": "enviados",
+    "lead": 5,
+    "assunto": "Uma ideia para o site da Safra Turismo",
+    "texto": "Olá, Yuri. Procurei a Safra Turismo e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "25 dez"
+  },
+  {
+    "id": 105,
+    "pasta": "enviados",
+    "lead": 6,
+    "assunto": "Uma ideia para o site da Vértice Papelaria",
+    "texto": "Olá, Diana. Procurei a Vértice Papelaria e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "25 dez"
+  },
+  {
+    "id": 106,
+    "pasta": "enviados",
+    "lead": 7,
+    "assunto": "Uma ideia para o site da Ponte Confecções",
+    "texto": "Olá, Caio. Procurei a Ponte Confecções e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "24 dez"
+  },
+  {
+    "id": 107,
+    "pasta": "enviados",
+    "lead": 8,
+    "assunto": "Uma ideia para o site da Nativa Confecções",
+    "texto": "Olá, Karina. Procurei a Nativa Confecções e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "24 dez"
+  },
+  {
+    "id": 108,
+    "pasta": "enviados",
+    "lead": 9,
+    "assunto": "Uma ideia para o site da Aurora Turismo",
+    "texto": "Olá, Nilo. Procurei a Aurora Turismo e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "23 dez"
+  },
+  {
+    "id": 109,
+    "pasta": "enviados",
+    "lead": 10,
+    "assunto": "Uma ideia para o site da Safra Pet",
+    "texto": "Olá, Caio. Procurei a Safra Pet e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "23 dez"
+  },
+  {
+    "id": 110,
+    "pasta": "enviados",
+    "lead": 11,
+    "assunto": "Uma ideia para o site da Orla Papelaria",
+    "texto": "Olá, Breno. Procurei a Orla Papelaria e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "22 dez"
+  },
+  {
+    "id": 111,
+    "pasta": "enviados",
+    "lead": 12,
+    "assunto": "Uma ideia para o site da Atlas Confecções",
+    "texto": "Olá, Wanda. Procurei a Atlas Confecções e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "22 dez"
+  },
+  {
+    "id": 112,
+    "pasta": "enviados",
+    "lead": 13,
+    "assunto": "Uma ideia para o site da Aurora Pet",
+    "texto": "Olá, Gláucia. Procurei a Aurora Pet e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "21 dez"
+  },
+  {
+    "id": 113,
+    "pasta": "enviados",
+    "lead": 14,
+    "assunto": "Uma ideia para o site da Ponte Móveis",
+    "texto": "Olá, Tadeu. Procurei a Ponte Móveis e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "21 dez"
+  },
+  {
+    "id": 114,
+    "pasta": "enviados",
+    "lead": 15,
+    "assunto": "Uma ideia para o site da Nativa Alimentos",
+    "texto": "Olá, Breno. Procurei a Nativa Alimentos e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "20 dez"
+  },
+  {
+    "id": 115,
+    "pasta": "enviados",
+    "lead": 16,
+    "assunto": "Uma ideia para o site da Prisma Papelaria",
+    "texto": "Olá, Gláucia. Procurei a Prisma Papelaria e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "20 dez"
+  },
+  {
+    "id": 116,
+    "pasta": "enviados",
+    "lead": 17,
+    "assunto": "Uma ideia para o site da Brisa Papelaria",
+    "texto": "Olá, Iara. Procurei a Brisa Papelaria e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "19 dez"
+  },
+  {
+    "id": 117,
+    "pasta": "enviados",
+    "lead": 18,
+    "assunto": "Uma ideia para o site da Trilho Papelaria",
+    "texto": "Olá, Lauro. Procurei a Trilho Papelaria e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "19 dez"
+  },
+  {
+    "id": 118,
+    "pasta": "enviados",
+    "lead": 19,
+    "assunto": "Uma ideia para o site da Lume Alimentos",
+    "texto": "Olá, Jonas. Procurei a Lume Alimentos e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "18 dez"
+  },
+  {
+    "id": 119,
+    "pasta": "enviados",
+    "lead": 20,
+    "assunto": "Uma ideia para o site da Ipê Confecções",
+    "texto": "Olá, Sabrina. Procurei a Ipê Confecções e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "18 dez"
+  },
+  {
+    "id": 120,
+    "pasta": "enviados",
+    "lead": 21,
+    "assunto": "Uma ideia para o site da Lume Confecções",
+    "texto": "Olá, Fábio. Procurei a Lume Confecções e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "17 dez"
+  },
+  {
+    "id": 121,
+    "pasta": "enviados",
+    "lead": 22,
+    "assunto": "Uma ideia para o site da Prisma Alimentos",
+    "texto": "Olá, Caio. Procurei a Prisma Alimentos e não encontrei um site no ar. Faço páginas simples com botão de WhatsApp e formulário de contato. Posso enviar um exemplo pensado para o seu negócio?",
+    "quando": "17 dez"
+  },
+  {
+    "id": 200,
+    "pasta": "rascunhos",
+    "lead": 154,
+    "assunto": "Menos trabalho manual na Nativa Indústria",
+    "texto": "Olá, Karina. Vi sua publicação sobre relatórios repetidos. Posso mostrar como reduzir essa etapa?",
+    "quando": "Hoje"
+  },
+  {
+    "id": 201,
+    "pasta": "rascunhos",
+    "lead": 155,
+    "assunto": "Menos trabalho manual na Atlas Saúde",
+    "texto": "Olá, Valter. Vi sua publicação sobre conferência de pedidos. Posso mostrar como reduzir essa etapa?",
+    "quando": "Hoje"
+  },
+  {
+    "id": 202,
+    "pasta": "rascunhos",
+    "lead": 156,
+    "assunto": "Menos trabalho manual na Maré Saúde",
+    "texto": "Olá, Quésia. Vi sua publicação sobre digitação de notas. Posso mostrar como reduzir essa etapa?",
+    "quando": "Hoje"
+  },
+  {
+    "id": 203,
+    "pasta": "rascunhos",
+    "lead": 157,
+    "assunto": "Menos trabalho manual na Vértice Saúde",
+    "texto": "Olá, Úrsula. Vi sua publicação sobre relatórios repetidos. Posso mostrar como reduzir essa etapa?",
+    "quando": "Hoje"
+  }
+]

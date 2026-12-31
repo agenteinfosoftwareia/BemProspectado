@@ -1,0 +1,115 @@
+{
+  "saldo": 1340,
+  "ciclo": 2000,
+  "extrato": [
+    {
+      "data": "01 dez",
+      "texto": "Créditos do plano Pro",
+      "valor": 2000
+    },
+    {
+      "data": "03 dez",
+      "texto": "Busca: pequenas empresas, 25 pessoas",
+      "valor": -50
+    },
+    {
+      "data": "04 dez",
+      "texto": "Busca: clínicas, 30 pessoas",
+      "valor": -60
+    },
+    {
+      "data": "08 dez",
+      "texto": "Busca: escolas, 15 pessoas",
+      "valor": -30
+    },
+    {
+      "data": "10 dez",
+      "texto": "Busca: empresas contratando, 20 pessoas",
+      "valor": -40
+    },
+    {
+      "data": "12 dez",
+      "texto": "Busca: diretores, 40 pessoas",
+      "valor": -80
+    },
+    {
+      "data": "15 dez",
+      "texto": "Busca: restaurantes, 12 pessoas",
+      "valor": -24
+    },
+    {
+      "data": "17 dez",
+      "texto": "Busca: revendas, 18 pessoas",
+      "valor": -36
+    },
+    {
+      "data": "18 dez",
+      "texto": "Busca: empresas de tecnologia, 22 pessoas",
+      "valor": -44
+    },
+    {
+      "data": "19 dez",
+      "texto": "60 e-mails verificados",
+      "valor": -180
+    },
+    {
+      "data": "21 dez",
+      "texto": "12 telefones encontrados",
+      "valor": -96
+    },
+    {
+      "data": "22 dez",
+      "texto": "20 dados complementares",
+      "valor": -20
+    }
+  ],
+  "bloqueio": [
+    {
+      "contato": "contato@naoperturbe.example",
+      "motivo": "Pediu para sair",
+      "data": "18 dez"
+    },
+    {
+      "contato": "franquia-sorriso.example",
+      "motivo": "Domínio inteiro",
+      "data": "12 dez"
+    }
+  ],
+  "preferencias": [
+    "Não atendo franquias",
+    "Priorizar empresas do interior de São Paulo",
+    "Mensagens com até 80 palavras",
+    "Não contatar aos fins de semana",
+    "Sempre mostrar o ano de abertura"
+  ],
+  "memoria": [
+    "Você vende sites e aplicativos.",
+    "Clínicas respondem mais às terças.",
+    "Prefere mensagens diretas.",
+    "Usa agendamento online como argumento."
+  ],
+  "equipe": [
+    {
+      "nome": "Ana",
+      "papel": "Dona",
+      "creditos": "Sem limite"
+    },
+    {
+      "nome": "Bruno",
+      "papel": "Administrador",
+      "creditos": "Sem limite"
+    },
+    {
+      "nome": "Carla",
+      "papel": "Membro",
+      "creditos": "300 por mês"
+    }
+  ],
+  "chaves": [
+    {
+      "nome": "Integração do site",
+      "chave": "bp_demo_••••7f2a",
+      "data": "10 dez"
+    }
+  ]
+}

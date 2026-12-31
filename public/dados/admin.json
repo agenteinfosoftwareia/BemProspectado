@@ -1,0 +1,82 @@
+{
+  "numeros": [
+    {
+      "valor": "128",
+      "nome": "usuários ativos"
+    },
+    {
+      "valor": "342",
+      "nome": "buscas hoje"
+    },
+    {
+      "valor": "R$ 0,41",
+      "nome": "custo por busca"
+    },
+    {
+      "valor": "91%",
+      "nome": "precisão relatada"
+    }
+  ],
+  "filas": [
+    {
+      "nome": "Buscas",
+      "esperando": 4,
+      "falhas": 0
+    },
+    {
+      "nome": "Conferência",
+      "esperando": 18,
+      "falhas": 0
+    },
+    {
+      "nome": "Envios",
+      "esperando": 62,
+      "falhas": 2
+    },
+    {
+      "nome": "Avisos recebidos",
+      "esperando": 1,
+      "falhas": 0
+    },
+    {
+      "nome": "Exportações",
+      "esperando": 0,
+      "falhas": 1
+    }
+  ],
+  "custos": [
+    {
+      "nome": "IA",
+      "valor": 86
+    },
+    {
+      "nome": "Contatos",
+      "valor": 41
+    },
+    {
+      "nome": "Pesquisa web",
+      "valor": 12
+    },
+    {
+      "nome": "WhatsApp",
+      "valor": 7
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Base de CNPJ",
+      "ok": true,
+      "texto": "Atualizada em 14 dez"
+    },
+    {
+      "nome": "Pesquisa web",
+      "ok": true,
+      "texto": "Normal"
+    },
+    {
+      "nome": "Provedor de contatos",
+      "ok": false,
+      "texto": "Lento há 12 minutos"
+    }
+  ]
+}

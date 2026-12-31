@@ -1,0 +1,99 @@
+[
+  {
+    "id": "sites",
+    "cat": "Sites",
+    "nome": "Pequenas empresas que precisam de site",
+    "pedido": "Encontre pequenas empresas do Brasil que precisam criar ou refazer o site.",
+    "resp": "Finalidade: vender criação de sites\nSentido: contratar um fornecedor, não um funcionário\nPorte: até 50 pessoas\nQuantidade: 25",
+    "tot": 25,
+    "par": 15,
+    "criterios": ["Empresa pequena", "Site ausente ou antigo", "Decide a compra"],
+    "extras": ["Porte", "Sinal em"],
+    "fontes": "Base de CNPJ, site da empresa"
+  },
+  {
+    "id": "clinicas",
+    "cat": "Sites",
+    "nome": "Clínicas odontológicas sem site",
+    "pedido": "Encontre 30 clínicas odontológicas em Campinas e região, sem site ou com site fora do ar, que não sejam franquias.",
+    "resp": "Finalidade: vender criação de sites\nCidades: Campinas, Valinhos, Vinhedo e Sumaré\nQuantidade: 30",
+    "tot": 30,
+    "par": 12,
+    "criterios": ["Clínica odontológica", "Sem site ou fora do ar", "Não é franquia"],
+    "extras": ["Aberta em", "Porte"],
+    "fontes": "Base de CNPJ, análise de site"
+  },
+  {
+    "id": "escolas",
+    "cat": "Computadores",
+    "nome": "Escolas que podem comprar computadores",
+    "pedido": "Encontre 15 escolas particulares no estado de São Paulo que abriram unidade ou estão contratando. Vendo computadores.",
+    "resp": "O que vende: computadores e notebooks\nQuem decide: direção ou compras\nQuantidade: 15",
+    "tot": 15,
+    "par": 10,
+    "criterios": ["Escola particular", "Sinal de crescimento", "Fica em São Paulo"],
+    "extras": ["Alunos citados", "Sinal em"],
+    "fontes": "Base de CNPJ, vagas e notícias"
+  },
+  {
+    "id": "computadores",
+    "cat": "Computadores",
+    "nome": "Empresas contratando para escritório",
+    "pedido": "Encontre empresas em Campinas abertas há menos de 1 ano ou contratando para escritório. Vendo computadores.",
+    "resp": "O que vende: computadores para empresas\nQuem decide: dono, financeiro ou TI\nQuantidade: 20",
+    "tot": 20,
+    "par": 26,
+    "criterios": ["Usa computadores no trabalho", "Abriu ou está contratando", "Empresa ativa"],
+    "extras": ["Porte", "Máquinas estimadas"],
+    "fontes": "Base de CNPJ, páginas de vagas"
+  },
+  {
+    "id": "lideres",
+    "cat": "Software",
+    "nome": "Empresas com muito trabalho manual",
+    "pedido": "Encontre diretores de empresas que falaram recentemente sobre trabalho manual. Vendo software de automação.",
+    "resp": "O que vende: software de automação\nExcluir: concorrentes\nPeríodo: últimos 30 dias\nQuantidade: 40",
+    "tot": 40,
+    "par": 30,
+    "criterios": ["Cargo de liderança", "Falou sobre o problema", "Não é concorrente"],
+    "extras": ["Publicado há"],
+    "fontes": "Publicações abertas, site da empresa"
+  },
+  {
+    "id": "restaurantes",
+    "cat": "Seguros",
+    "nome": "Restaurantes recém-abertos",
+    "pedido": "Encontre 20 restaurantes abertos nos últimos 6 meses em Curitiba. Vendo seguro empresarial.",
+    "resp": "O que vende: seguro empresarial\nCidade: Curitiba\nQuantidade: 20",
+    "tot": 12,
+    "par": 8,
+    "meta": 20,
+    "criterios": ["Restaurante", "Aberto há até 6 meses", "Atende no local"],
+    "extras": ["Porte"],
+    "fontes": "Base de CNPJ, site e notícias"
+  },
+  {
+    "id": "revendas",
+    "cat": "Revendas",
+    "nome": "Revendas de software de RH",
+    "pedido": "Encontre revendas no Brasil que podem vender nosso software de RH.",
+    "resp": "Finalidade: canal de vendas\nRegião: Brasil\nQuantidade: 18",
+    "tot": 18,
+    "par": 9,
+    "criterios": ["Revende software", "Atua com RH", "Atende empresas"],
+    "extras": ["Região"],
+    "fontes": "Sites de empresas, base de CNPJ"
+  },
+  {
+    "id": "startups",
+    "cat": "Serviços",
+    "nome": "Empresas de tecnologia em crescimento",
+    "pedido": "Encontre empresas brasileiras de tecnologia com vagas abertas. Vendo serviço de suporte e infraestrutura.",
+    "resp": "Finalidade: vender infraestrutura\nPaís: Brasil\nQuantidade: 22",
+    "tot": 22,
+    "par": 11,
+    "criterios": ["Empresa de tecnologia", "Vaga aberta", "Empresa brasileira"],
+    "extras": ["Pessoas"],
+    "fontes": "Páginas de vagas, base de CNPJ"
+  }
+]

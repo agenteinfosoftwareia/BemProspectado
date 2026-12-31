@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "Retomar conversa",
+    "st": "Aprovado",
+    "texto": "Olá, {nome}. Podemos continuar nossa conversa sobre o site?",
+    "tipo": "Marketing"
+  },
+  {
+    "nome": "Confirmar reunião",
+    "st": "Aprovado",
+    "texto": "Olá, {nome}. Confirmando nossa reunião de amanhã, às 14h.",
+    "tipo": "Utilidade"
+  },
+  {
+    "nome": "Envio de proposta",
+    "st": "Em análise",
+    "texto": "Olá, {nome}. Sua proposta está pronta. Posso enviar por aqui?",
+    "tipo": "Marketing"
+  },
+  {
+    "nome": "Oferta de janeiro",
+    "st": "Recusado",
+    "texto": "Olá, {nome}. Preço especial neste mês.",
+    "tipo": "Marketing"
+  }
+]

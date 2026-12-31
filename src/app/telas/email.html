@@ -1,0 +1,181 @@
+<div
+  class="tri"
+  [class.ab]="tela.celular() && pasta() !== 'campanhas' && (atual() || novo())"
+  [style.grid-template-columns]="
+    pasta() === 'campanhas' && !novo() && !tela.celular() ? '200px minmax(0, 1fr)' : null
+  "
+>
+  <div style="padding: 12px 8px">
+    <div style="margin-bottom: 10px">
+      <button class="b p" type="button" (click)="escrever()">
+        <app-icone nome="pencil" />Novo e-mail
+      </button>
+    </div>
+    @for (p of pastas(); track p.id) {
+      <button class="nv" type="button" [class.on]="pasta() === p.id" (click)="abrirPasta(p.id)">
+        <app-icone [nome]="p.icone" /><span>{{ p.nome }}</span
+        ><span class="s fim">{{ p.total }}</span>
+      </button>
+    }
+    <button class="nv so-d" type="button" (click)="conectar()">
+      <app-icone nome="plus" /><span>Conectar conta</span>
+    </button>
+  </div>
+  @if (pasta() === 'campanhas' && !novo()) {
+    <div class="pg">
+      <div class="row" style="margin-bottom: 16px">
+        <h2 class="sp">Campanhas</h2>
+        <a class="b p" routerLink="/mensagens/email/campanha"
+          ><app-icone nome="plus" />Nova campanha</a
+        >
+      </div>
+      @for (c of loja.campanhas(); track $index) {
+        <div class="sec">
+          <div class="row">
+            <h3 class="sp">{{ c.nome }}</h3>
+            <app-selo [tom]="estados[c.st].tom" [icone]="estados[c.st].icone">{{ c.st }}</app-selo>
+          </div>
+          <div class="nums" style="margin: 14px 0">
+            <div>
+              <b>{{ c.pub }}</b>Público
+            </div>
+            <div>
+              <b>{{ c.env }}</b>Enviados
+            </div>
+            <div>
+              <b>{{ c.ent }}</b>Entregues
+            </div>
+            <div>
+              <b>{{ c.resp }}</b>Respostas
+            </div>
+            <div>
+              <b>{{ c.ret }}</b>Retornos
+            </div>
+            <div>
+              <b>{{ c.des }}</b>Descadastros
+            </div>
+          </div>
+          <button class="b m" type="button" (click)="mudarCampanha($index)">
+            {{ estados[c.st].botao }}
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <div>
+      <div style="padding: 10px 12px; border-bottom: 1px solid var(--linha)">
+        <select #s class="in" aria-label="Conta" (change)="conta.set(s.value)">
+          <option value="">Todas as contas</option>
+          @for (c of contas; track c) {
+            <option [value]="c">{{ c }}&#64;estudio-horizonte.example</option>
+          }
+        </select>
+      </div>
+      @for (e of emails(); track e.id) {
+        <button class="it" type="button" [class.on]="atual()?.id === e.id" (click)="abrir(e.id)">
+          <div class="row semquebra">
+            <span
+              class="sp"
+              style="overflow: hidden; text-overflow: ellipsis"
+              [style.font-weight]="e.novo ? 600 : null"
+              >{{ e.pessoa.nome }}</span
+            >
+            <span class="s">{{ e.quando }}</span>
+          </div>
+          <div>{{ e.assunto }}</div>
+          <div class="s">{{ e.texto }}</div>
+        </button>
+      } @empty {
+        <div class="vz"><h3>Pasta vazia</h3></div>
+      }
+    </div>
+    <div class="pg">
+      @if (tela.celular()) {
+        <button class="b d" type="button" (click)="voltar()">
+          <app-icone nome="arrow-left" />Voltar
+        </button>
+      }
+      @if (editando()) {
+        <h2 style="margin-bottom: 16px">{{ novo() ? 'Novo e-mail' : 'Rascunho' }}</h2>
+        <form
+          class="col"
+          style="max-width: 680px"
+          (submit)="$event.preventDefault(); enviar(assunto.value, corpo.value)"
+        >
+          <label class="f"
+            >Para<input
+              class="in"
+              placeholder="nome@empresa.example"
+              [value]="atual()?.pessoa?.email ?? ''"
+          /></label>
+          <label class="f"
+            >Assunto<input #assunto class="in" [value]="atual()?.assunto ?? ''"
+          /></label>
+          <label class="f"
+            >Mensagem<textarea #corpo class="in" rows="9" [value]="atual()?.texto ?? ''"></textarea>
+          </label>
+          <div class="row">
+            @for (v of variaveis; track v) {
+              <button class="chip mono" type="button" (click)="inserir(corpo, v)">{{ v }}</button>
+            }
+          </div>
+          <p class="s">O link de descadastro entra no final da mensagem.</p>
+          <div class="row">
+            <button class="b p">Enviar (simulado)</button>
+            <button class="b" type="button" (click)="sugerir(corpo)">
+              <app-icone nome="sparkles" />Escrever com IA
+            </button>
+            <button class="b d x" type="button" (click)="descartar()">Descartar</button>
+          </div>
+        </form>
+      } @else {
+        @if (atual(); as m) {
+          <h2>{{ m.assunto }}</h2>
+          <div class="row" style="margin: 14px 0 20px">
+            <span class="ava" aria-hidden="true">{{ m.pessoa.ini }}</span>
+            <div class="sp">
+              <button class="lk" type="button" (click)="acoes.ficha(m.lead)">
+                {{ m.pessoa.nome }}
+              </button>
+              <div class="s mono">{{ m.pessoa.email }}</div>
+            </div>
+            <span class="s">{{ m.quando }}</span>
+          </div>
+          @if (m.pasta === 'entrada') {
+            <div
+              class="s"
+              style="border-left: 2px solid var(--linha); padding-left: 12px; margin-bottom: 16px"
+            >
+              Você escreveu: {{ primeiroEmail(m.pessoa) }}
+            </div>
+          }
+          <p>{{ m.texto }}</p>
+          @if (m.resposta) {
+            <div class="bal m" style="margin: 16px 0">{{ m.resposta }}</div>
+          } @else if (m.pasta === 'entrada') {
+            <form
+              class="col"
+              style="margin-top: 26px; max-width: 640px"
+              (submit)="$event.preventDefault(); responder(m.id, r.value); r.value = ''"
+            >
+              <textarea
+                #r
+                class="in"
+                aria-label="Resposta"
+                placeholder="Escreva a resposta"
+              ></textarea>
+              <div class="row">
+                <button class="b p">Responder</button>
+                <button class="b" type="button" (click)="sugerir(r)">
+                  <app-icone nome="sparkles" />Sugerir com IA
+                </button>
+              </div>
+            </form>
+          }
+        } @else {
+          <div class="vz"><h3>Escolha uma mensagem</h3></div>
+        }
+      }
+    </div>
+  }
+</div>

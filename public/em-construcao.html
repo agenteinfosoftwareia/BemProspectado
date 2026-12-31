@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Em construção | Bem Prospectado</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url(/obra/bricolage-grotesque-latin-700-normal.woff2) format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        src: url(/obra/ibm-plex-sans-latin-400-normal.woff2) format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        src: url(/obra/ibm-plex-sans-latin-600-normal.woff2) format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-content: center;
+        gap: 0 clamp(32px, 6vw, 110px);
+        max-width: 1440px;
+        margin-inline: auto;
+        padding: 32px clamp(20px, 4vw, 56px);
+        font:
+          17px/1.5 'IBM Plex Sans',
+          system-ui,
+          sans-serif;
+        color: #fff;
+        background: #0a5740;
+      }
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-weight: 700;
+      }
+      .marca img {
+        width: 40px;
+      }
+      h1 {
+        margin: 26px 0 18px;
+        font-size: clamp(46px, 6.4vw, 100px);
+        line-height: 0.96;
+        letter-spacing: -0.035em;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        font-weight: 700;
+      }
+      .por {
+        margin: 0;
+        font-size: clamp(19px, 1.7vw, 24px);
+        line-height: 1.4;
+        color: #d5e8df;
+      }
+      .por b {
+        white-space: nowrap;
+        color: #ffc933;
+        font-weight: 700;
+      }
+      .resumo,
+      .data {
+        margin: 18px 0 0;
+        max-width: 52ch;
+        font-size: 16px;
+        color: #d5e8df;
+      }
+      .data {
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      h2 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, max-content));
+        gap: 6px 20px;
+        font-size: 16px;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        gap: 9px;
+      }
+      li::before {
+        content: '★';
+        color: #ffc933;
+      }
+      /* O círculo: fita de obra em volta, acesso no meio. */
+      .roda {
+        position: relative;
+        grid-area: 1 / 2 / span 2;
+        align-self: center;
+        overflow: clip;
+        width: min(560px, 46vw);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+      }
+      .roda svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: #fff;
+        animation: girar 90s linear infinite;
+      }
+      @keyframes girar {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      form {
+        position: relative;
+        width: 58%;
+        display: grid;
+        gap: 14px;
+        color: #17251f;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      input,
+      button {
+        font: inherit;
+        color: inherit;
+        min-height: 48px;
+        border-radius: 10px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1.5px solid #7a8981;
+        background: #fff;
+      }
+      input::-ms-reveal {
+        display: none;
+      }
+      .senha {
+        position: relative;
+      }
+      .senha input {
+        padding-right: 54px;
+      }
+      .olho {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 50px;
+        padding: 12px 13px;
+        border: 0;
+        background: none;
+        color: #0a5740;
+        cursor: pointer;
+      }
+      .olho svg {
+        position: static;
+        display: block;
+        animation: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .olho[aria-pressed='false'] .risco {
+        display: none;
+      }
+      .entrar {
+        margin-top: 4px;
+        border: 0;
+        background: #0a5740;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .entrar:hover {
+        background: #07402f;
+      }
+      .entrar:disabled {
+        opacity: 0.6;
+      }
+      #recado {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: #a82c17;
+      }
+      :focus-visible {
+        outline: 3px solid #ef8b2c;
+        outline-offset: 2px;
+      }
+      @media (max-width: 860px) {
+        body {
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          text-align: center;
+          gap: 30px;
+          padding: 28px 12px;
+        }
+        .marca {
+          justify-content: center;
+        }
+        h1 {
+          margin: 22px 0 12px;
+        }
+        .por,
+        .resumo,
+        .data {
+          margin-inline: auto;
+        }
+        .resumo,
+        .data {
+          margin-top: 12px;
+          font-size: 14px;
+        }
+        h2 {
+          margin-top: 0;
+        }
+        ul {
+          justify-content: center;
+          font-size: 15px;
+          text-align: left;
+        }
+        .roda {
+          grid-area: auto;
+          width: min(520px, 100%);
+        }
+        form {
+          width: 66%;
+          gap: 9px;
+          text-align: left;
+        }
+      }
+      @media (max-width: 480px) {
+        label {
+          margin-bottom: 2px;
+          font-size: 15px;
+        }
+        input,
+        button {
+          min-height: 44px;
+        }
+        #recado {
+          font-size: 13px;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .roda svg {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="marca"><img src="/favicon.svg" alt="" />Bem Prospectado</div>
+      <h1>Em construção</h1>
+      <p class="por">O produto Bem Prospectado está sendo feito por <b>Flávio Nogueira</b>.</p>
+      <p class="resumo">
+        Estou criando o Bem Prospectado para ajudar quem vende para empresas a encontrar clientes.
+        Você descreve quem procura, e ele mostra empresas com chance de comprar, com a prova de cada
+        indicação e uma mensagem pronta para revisar.
+      </p>
+    </header>
+    <main class="roda">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="91" />
+        <circle cx="100" cy="100" r="95" fill="none" stroke="#07402f" stroke-width="8" />
+        <circle
+          cx="100"
+          cy="100"
+          r="95"
+          fill="none"
+          stroke="#ffc933"
+          stroke-width="8"
+          pathLength="72"
+          stroke-dasharray="1.2 .8"
+        />
+      </svg>
+      <form>
+        <div>
+          <label for="usuario">E-mail ou usuário</label>
+          <input
+            id="usuario"
+            name="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          />
+        </div>
+        <div>
+          <label for="senha">Senha</label>
+          <div class="senha">
+            <input
+              id="senha"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              aria-describedby="recado"
+            />
+            <button type="button" class="olho" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+                <path class="risco" d="M4 4l16 16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p id="recado" role="alert" hidden></p>
+        <button class="entrar">Entrar</button>
+      </form>
+    </main>
+    <section>
+      <h2>Vantagens de prospectar com prova</h2>
+      <ul>
+        <li>Empresas com sinal de compra</li>
+        <li>Prova e fonte em cada critério</li>
+        <li>Custo visível antes da busca</li>
+        <li>E-mail e telefone conferidos</li>
+        <li>Mensagem pronta para revisar</li>
+        <li>Nada enviado sem sua aprovação</li>
+        <li>Funil do contato até a venda</li>
+        <li>Resposta medida por segmento</li>
+      </ul>
+      <p class="data">Última atualização: __ATUALIZADO__</p>
+    </section>
+    <script>
+      const form = document.querySelector('form');
+      const { usuario, senha } = form.elements;
+      const olho = document.querySelector('.olho');
+      const botao = document.querySelector('.entrar');
+      const recado = document.getElementById('recado');
+
+      olho.addEventListener('click', () => {
+        const mostrar = senha.type === 'password';
+        senha.type = mostrar ? 'text' : 'password';
+        olho.setAttribute('aria-pressed', mostrar);
+      });
+
+      // Quem confere a senha é o servidor. Se estiver certa, ele libera o site neste navegador.
+      form.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        botao.disabled = true;
+        botao.textContent = 'Entrando...';
+        recado.hidden = true;
+        const bytes = new TextEncoder().encode(
+          usuario.value.trim().toLowerCase() + ':' + senha.value,
+        );
+        let situacao = 0;
+        try {
+          const resposta = await fetch('/portao', {
+            method: 'POST',
+            headers: { Authorization: 'Basic ' + btoa(String.fromCharCode(...bytes)) },
+          });
+          situacao = resposta.status;
+        } catch {
+          // Sem conexão: cai na mensagem geral.
+        }
+        if (situacao === 204) return location.replace('/');
+        recado.textContent =
+          situacao === 403
+            ? 'Usuário ou senha incorretos.'
+            : situacao === 429
+              ? 'Muitas tentativas. Espere um minuto.'
+              : 'Não foi possível entrar. Tente de novo.';
+        recado.hidden = false;
+        botao.disabled = false;
+        botao.textContent = 'Entrar';
+        senha.value = '';
+        senha.focus();
+      });
+    </script>
+  </body>
+</html>

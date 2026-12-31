@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "nome": "Clínicas novas toda semana",
+    "st": "Ativa",
+    "prox": "Segunda, 8h",
+    "leads": 48,
+    "usado": 180,
+    "teto": 300,
+    "modo": "Preparar rascunhos"
+  },
+  {
+    "id": 2,
+    "nome": "Empresas recém-abertas em Curitiba",
+    "st": "Pausada",
+    "prox": "Sem data",
+    "leads": 31,
+    "usado": 96,
+    "teto": 200,
+    "modo": "Apenas encontrar"
+  },
+  {
+    "id": 3,
+    "nome": "Empresas com processos manuais",
+    "st": "Aguardando aprovação",
+    "prox": "Após aprovação",
+    "leads": 12,
+    "usado": 44,
+    "teto": 150,
+    "modo": "Enviar após aprovação"
+  },
+  {
+    "id": 4,
+    "nome": "Escolas particulares de dezembro",
+    "st": "Concluída",
+    "prox": "Encerrada",
+    "leads": 15,
+    "usado": 75,
+    "teto": 75,
+    "modo": "Apenas encontrar"
+  }
+]
